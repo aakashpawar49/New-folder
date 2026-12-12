@@ -3,7 +3,7 @@
 const profile = {
     name: 'Aakash Pawar',
     initials: 'AP',
-    role: 'Full-Stack Developer | AI Integration',
+    role: 'Associate Software Developer | Full-Stack & AI',
     location: 'Vadodara, India',
     email: 'aakashpawar496@gmail.com',
     phone: '+91 94094 94849',
@@ -20,27 +20,27 @@ const profile = {
 
     hero: {
         greeting: "Hi, I'm Aakash 👋",
-        headline: 'Full-stack engineer building AI-integrated web applications.',
+        headline: 'Full-stack engineer building AI-integrated platforms for SaaS and life-science teams.',
         // Word(s) from the headline rendered in the italic accent style.
         headlineAccent: 'AI-integrated',
         subheadline:
-            'MERN stack developer focusing on clean architecture, scalable APIs, and seamless user experiences.',
-        keywords: ['MERN Stack', 'Node.js/Express', 'React', 'AI Integration', 'ASP.NET Core', 'Python'],
+            'React and FastAPI developer focused on fast interfaces, secure authentication, and delivery backed by tests.',
+        keywords: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'TanStack Query', 'Azure', 'AI Integration'],
     },
 
     about: {
         title: 'About me & core skills',
         titleAccent: 'core skills',
         description:
-            'Full Stack Dev integrating Python for automation with secure backend logic and exploring cloud.',
+            'Full-stack developer across React, FastAPI and PostgreSQL, happiest when the improvement is measurable.',
         // **double asterisks** mark highlighted phrases in the scroll-reveal statement.
         statement:
-            'Backend-focused engineer specializing in **MERN stack**, **RESTful API design**, and **modular architecture**. My experience at **MamoTechnolabs LLP** involved owning the full solution architecture and secure API implementation for ERP and e-commerce backends—translating complex business logic into secure, scalable backend services.',
+            'Associate Software Developer at **Healthark**, shipping production platforms for **SaaS and life-science clients** with **React, FastAPI and PostgreSQL**. Most of my work lands where users feel it: a **68% smaller front-end bundle**, duplicate and **N+1 queries removed**, and authentication hardened with **session revocation, refresh-token rotation and RBAC** — all kept honest by around **1,650 automated tests** running in CI.',
     },
 
     highlights: [
-        { label: '05+', caption: 'Full-stack products shipped' },
-        { label: '08+', caption: 'Collaborative projects completed' },
+        { label: '68%', caption: 'Smaller front-end bundle' },
+        { label: '1650', caption: 'Automated tests in CI' },
         { label: '02', caption: 'Hackathon podium finishes' },
     ],
 
@@ -49,7 +49,7 @@ const profile = {
         { name: 'GitHub', href: 'https://github.com/aakashpawar49', icon: 'Github' },
     ],
     contactBlurb:
-        "Let's connect! I'm always open to discussing web application architecture or new development opportunities.",
+        "Let's connect! I'm always open to discussing product architecture, performance work, or new development opportunities.",
     locationNote:
         'Currently based in Vadodara, India, and available for remote collaboration.',
 };

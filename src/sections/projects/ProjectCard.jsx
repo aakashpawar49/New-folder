@@ -10,14 +10,17 @@ import {
   FlaskConical,
   Github,
   Lock,
+  Receipt,
   Shirt,
   ShoppingBag,
+  Sparkles,
+  Target,
 } from 'lucide-react';
 import RichText from '@/components/ui/RichText';
 import { EASE } from '@/lib/motion';
 import { getRepos, hasLiveLink, projectSlug } from '@/lib/projects';
 
-const ICONS = { Bot, BrainCircuit, Crown, FlaskConical, Shirt, ShoppingBag };
+const ICONS = { Bot, BrainCircuit, Crown, FlaskConical, Receipt, Shirt, ShoppingBag, Sparkles, Target };
 const ACCENTS = ['#8b7cff', '#3ee6b4', '#ff8a5b', '#5cc8ff'];
 const BARS = [
   [38, 62, 48, 80, 56, 92, 70],

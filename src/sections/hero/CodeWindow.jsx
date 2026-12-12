@@ -1,5 +1,5 @@
 import { motion, useTransform } from 'motion/react';
-import { Atom, Server, Sparkles, Workflow } from 'lucide-react';
+import { Atom, Database, Server, Workflow } from 'lucide-react';
 import profile from '@/data/profile';
 import { EASE } from '@/lib/motion';
 
@@ -11,8 +11,8 @@ const CODE = [
   [['  name', 'key'], [': ', 'punc'], [`"${profile.name}"`, 'str'], [',', 'punc']],
   [['  role', 'key'], [': ', 'punc'], [`"${roleTitle}"`, 'str'], [',', 'punc']],
   [['  stack', 'key'], [': [', 'punc']],
-  [['    "React"', 'str'], [', ', 'punc'], ['"Node.js"', 'str'], [',', 'punc']],
-  [['    "ASP.NET Core"', 'str'], [', ', 'punc'], ['"Python"', 'str'], [',', 'punc']],
+  [['    "React"', 'str'], [', ', 'punc'], ['"TypeScript"', 'str'], [',', 'punc']],
+  [['    "FastAPI"', 'str'], [', ', 'punc'], ['"PostgreSQL"', 'str'], [',', 'punc']],
   [['  ]', 'punc'], [',', 'punc']],
   [['  focus', 'key'], [': ', 'punc'], [`"${roleFocus}"`, 'str'], [',', 'punc']],
   [['  based', 'key'], [': ', 'punc'], [`"${profile.location}"`, 'str'], [',', 'punc']],
@@ -34,9 +34,9 @@ const TOKEN_CLASS = {
 
 const CHIPS = [
   { label: 'React', Icon: Atom, position: '-left-8 top-10', depth: 36, delay: '0s' },
-  { label: 'Node.js', Icon: Server, position: '-right-6 top-1/4', depth: -28, delay: '1.2s' },
-  { label: 'Gemini API', Icon: Sparkles, position: '-left-20 bottom-28', depth: 52, delay: '0.6s' },
-  { label: 'LangChain', Icon: Workflow, position: '-right-6 -bottom-12', depth: -44, delay: '1.8s' },
+  { label: 'FastAPI', Icon: Server, position: '-right-6 top-1/4', depth: -28, delay: '1.2s' },
+  { label: 'PostgreSQL', Icon: Database, position: '-left-20 bottom-28', depth: 52, delay: '0.6s' },
+  { label: 'LangGraph', Icon: Workflow, position: '-right-6 -bottom-12', depth: -44, delay: '1.8s' },
 ];
 
 // Tech badge floating at its own depth: moves further with the pointer the "closer" it is.

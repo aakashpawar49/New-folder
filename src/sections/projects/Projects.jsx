@@ -33,7 +33,7 @@ const Projects = () => {
           label="Selected work"
           title="Featured projects"
           accent="projects"
-          description="Core full-stack applications demonstrating API architecture, complex backend logic, and end-to-end delivery across TypeScript, Next.js and MERN stacks."
+          description="Production platforms and side projects: multi-tenant SaaS, agentic AI, and commerce systems built across React, TypeScript, FastAPI and Node.js."
         />
 
         <div ref={stackRef} className="relative">

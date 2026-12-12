@@ -1,8 +1,8 @@
 export const hardSkills = {
-    Languages: ['Python', 'JavaScript', 'Java', 'Shell Scripting'],
-    'Frameworks & Runtime': ['Node.js', 'Express.js', 'React.js', 'ASP.NET Core'], 
-    'Data & AI': ['MongoDB', 'MySQL', 'Pinecone', 'FAISS (Vector Index)', 'LangChain', 'Gemini API'],
-    'Tools & DevOps': ['Git', 'GitHub Actions', 'CI/CD Pipelines', 'Docker'],
+    Languages: ['Python', 'JavaScript', 'TypeScript', 'SQL'],
+    'Frameworks & Runtime': ['React', 'FastAPI', 'Node.js', 'Express.js', 'TanStack Query', 'Tailwind CSS', 'Vite'],
+    'Data & AI': ['PostgreSQL', 'MySQL', 'MongoDB', 'SQLAlchemy', 'Alembic', 'Pinecone', 'LangGraph', 'OpenAI API'],
+    'Tools & DevOps': ['Git', 'GitHub Actions CI', 'pytest', 'Vitest', 'Sentry', 'Azure', 'Docker'],
 };
 
 export const softSkills = [
