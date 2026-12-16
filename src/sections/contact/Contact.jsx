@@ -1,197 +1,209 @@
-import { useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowUpRight, Check, Copy, MapPin, Send } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Check, CircleAlert, Copy, Download } from 'lucide-react';
 import profile from '@/data/profile';
-import Magnetic from '@/components/motion/Magnetic';
-import Reveal from '@/components/motion/Reveal';
-import SocialLinks from '@/components/ui/SocialLinks';
+import FitText from '@/components/ui/FitText';
+import SectionBar from '@/components/ui/SectionBar';
 
-const inputClass =
-  'mt-2 w-full rounded-xl border border-line bg-ink/60 px-4 py-3.5 font-sans text-sm tracking-normal normal-case text-fg placeholder:text-muted/60 transition focus:border-accent/70 focus:bg-ink focus:ring-4 focus:ring-accent/15 focus:outline-none';
-const labelClass = 'block font-mono text-[11px] tracking-[0.2em] text-muted uppercase';
+const { email, location, locationNote, socialLinks, resumeUrl, contactBlurb } = profile;
+
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Returns a message for each field that cannot be sent as it stands.
+const validate = ({ name, from, message }) => {
+  const errors = {};
+  if (!name) errors.name = 'Enter your name.';
+  if (!from) errors.email = 'Enter your email address so a reply can reach you.';
+  else if (!EMAIL_SHAPE.test(from)) errors.email = 'This address looks incomplete. Use the form name@example.com.';
+  if (!message) errors.message = 'Write a message before composing the email.';
+  return errors;
+};
+
+// One labelled form field with its error message, wired together for assistive technology.
+const Field = ({ label, name, error, as: Tag = 'input', ...props }) => {
+  const id = `contact-${name}`;
+  return (
+    <div>
+      <label htmlFor={id} className="block text-[0.9375rem] font-[650]">
+        {label}
+      </label>
+      <Tag
+        id={id}
+        name={name}
+        required
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className="field"
+        {...props}
+      />
+      {error ? (
+        <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-[0.9375rem] font-[650]">
+          <CircleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+};
 
 const Contact = () => {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
   const [status, setStatus] = useState('');
+  const [errors, setErrors] = useState({});
   const [copied, setCopied] = useState(false);
-
-  // Giant headline slides sideways as the section scrolls past.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const headlineX = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['12%', '-18%']);
 
   // No backend: hand the message to the visitor's mail app, pre-filled.
   const handleSubmit = (event) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get('name') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
+    const from = String(data.get('email') ?? '').trim();
     const message = String(data.get('message') ?? '').trim();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus('Your email app should now open with the message ready to send.');
+
+    const found = validate({ name, from, message });
+    setErrors(found);
+    const firstInvalid = Object.keys(found)[0];
+    if (firstInvalid) {
+      setStatus('');
+      form.elements[firstInvalid].focus();
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${from})`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    setStatus('Your mail app should now open with the message ready to send.');
+  };
+
+  // A message disappears as soon as its field is edited again.
+  const clearError = (event) => {
+    const { name } = event.target;
+    setErrors((current) => {
+      if (!current[name]) return current;
+      const rest = { ...current };
+      delete rest[name];
+      return rest;
+    });
   };
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(profile.email);
+      await navigator.clipboard.writeText(email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      window.location.href = `mailto:${email}`;
     }
   };
 
   return (
-    <section id="contact" ref={ref} className="relative overflow-x-clip pt-24 pb-24 sm:pt-32 sm:pb-32">
-      <div
-        aria-hidden="true"
-        className="aurora-violet pointer-events-none absolute bottom-0 left-1/2 h-160 w-240 -translate-x-1/2 rounded-full opacity-70"
-      />
+    <section id="contact" aria-labelledby="contact-title">
+      <SectionBar id="contact-title" title="Contact" />
 
-      <div className="relative">
-        <div className="mx-auto mb-10 max-w-7xl px-5 sm:px-8">
-          <Reveal>
-            <p className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.25em] text-muted uppercase">
-              <span className="h-px w-8 bg-accent" />
-              04 — Contact
+      <div className="border-b-2 border-ink bg-mark">
+        <div className="wrap pt-7 pb-6">
+          <a href={`mailto:${email}`} aria-label={`Email ${email}`} className="block">
+            <FitText className="t-band" initial={8.6}>
+              {email}
+            </FitText>
+          </a>
+          <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
+            <p className="max-w-[44ch] text-[clamp(1.0625rem,1.6vw,1.375rem)] leading-snug font-[650] font-stretch-90%">
+              {contactBlurb}
             </p>
-          </Reveal>
+            <div className="no-print flex flex-wrap gap-3 md:shrink-0 md:flex-nowrap">
+              <button type="button" onClick={copyEmail} className="btn btn-line">
+                {copied ? (
+                  <Check aria-hidden="true" className="h-4 w-4" />
+                ) : (
+                  <Copy aria-hidden="true" className="h-4 w-4" />
+                )}
+                {copied ? 'Address copied' : 'Copy address'}
+              </button>
+              <a href={resumeUrl} download className="btn btn-line">
+                <Download aria-hidden="true" className="h-4 w-4" />
+                Résumé (PDF)
+              </a>
+              <span role="status" className="sr-only">
+                {copied ? 'Email address copied' : ''}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="wrap grid gap-x-12 gap-y-12 pt-10 pb-16 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <h3 className="t-head text-2xl">Direct</h3>
+          <table className="spec mt-3">
+            <tbody>
+              <tr>
+                <th scope="row" className="w-28">
+                  Email
+                </th>
+                <td>
+                  <a href={`mailto:${email}`} className="link break-all">
+                    {email}
+                  </a>
+                </td>
+              </tr>
+              {socialLinks.map((item) => (
+                <tr key={item.name}>
+                  <th scope="row">{item.name}</th>
+                  <td>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link inline-flex items-center gap-0.5"
+                    >
+                      {item.handle}
+                      <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">Location</th>
+                <td>
+                  {location}. {locationNote}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <motion.h2
-          style={{ x: headlineX }}
-          className="px-5 text-[17vw] leading-[0.9] font-semibold tracking-[-0.06em] whitespace-nowrap text-fg sm:px-8 lg:text-[13vw]"
-        >
-          Let’s <span className="text-gradient pr-[0.05em] font-serif font-normal italic">collaborate</span>
-        </motion.h2>
+        {/* noValidate: the messages below replace the browser's own validation bubbles. */}
+        <form onSubmit={handleSubmit} onInput={clearError} noValidate className="no-print">
+          <h3 className="t-head text-2xl">Send an enquiry</h3>
+          <p className="mt-2 max-w-[60ch] text-dim">
+            This form opens your mail app with the message filled in. Nothing is stored on this site.
+          </p>
 
-        <div className="mx-auto mt-16 grid max-w-7xl gap-12 px-5 sm:mt-24 sm:px-8 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <Reveal>
-              <p className="max-w-lg text-xl leading-relaxed text-fg/90 sm:text-2xl">{profile.contactBlurb}</p>
-            </Reveal>
-
-            <Reveal delay={0.08}>
-              <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-accent-2/30 bg-accent-2/10 px-4 py-2 text-sm text-accent-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-2 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-2" />
-                </span>
-                {profile.availability}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.14}>
-              <div className="mt-12">
-                <p className={labelClass}>Email</p>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="group relative text-xl font-medium tracking-tight text-fg sm:text-3xl"
-                  >
-                    {profile.email}
-                    <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-linear-to-r from-accent to-accent-2 transition-transform duration-500 group-hover:scale-x-100" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyEmail}
-                    aria-label="Copy email address"
-                    className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition hover:border-accent/50 hover:text-fg"
-                  >
-                    {copied ? <Check className="h-4 w-4 text-accent-2" /> : <Copy className="h-4 w-4" />}
-                  </button>
-                  <span role="status" className="sr-only">
-                    {copied ? 'Email address copied' : ''}
-                  </span>
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.2}>
-              <div className="mt-10">
-                <p className={labelClass}>Based in</p>
-                <p className="mt-3 inline-flex items-center gap-2 text-fg">
-                  <MapPin className="h-4 w-4 text-accent" />
-                  {profile.location}
-                </p>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{profile.locationNote}</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.26}>
-              <SocialLinks links={profile.socialLinks} className="mt-10" />
-            </Reveal>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <Field label="Name" name="name" type="text" autoComplete="name" error={errors.name} />
+            <Field label="Email" name="email" type="email" autoComplete="email" error={errors.email} />
+          </div>
+          <div className="mt-5">
+            <Field
+              label="Message"
+              name="message"
+              as="textarea"
+              rows="5"
+              placeholder="The role or project, timelines, and anything you would like to know."
+              error={errors.message}
+              className="field resize-y"
+            />
           </div>
 
-          <Reveal delay={0.1}>
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-[1.75rem] border border-line bg-ink-2/70 p-6 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-10"
-            >
-              <h3 className="text-2xl font-semibold tracking-tight text-fg">Send a message</h3>
-              <p className="mt-2 text-sm text-muted">
-                Share a few details about your project and I’ll be in touch soon.
-              </p>
-
-              <div className="mt-8 grid gap-5 sm:grid-cols-2">
-                <label className={labelClass}>
-                  Name
-                  <input type="text" name="name" required autoComplete="name" placeholder="Your name" className={inputClass} />
-                </label>
-                <label className={labelClass}>
-                  Email
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    autoComplete="email"
-                    placeholder="you@email.com"
-                    className={inputClass}
-                  />
-                </label>
-              </div>
-              <label className={`${labelClass} mt-5`}>
-                Project details
-                <textarea
-                  name="message"
-                  rows="5"
-                  required
-                  placeholder="Tell me about the goals, users, timelines, or questions you have."
-                  className={`${inputClass} resize-none`}
-                />
-              </label>
-
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p role="status" className="text-sm text-accent-2">
-                  {status}
-                </p>
-                <Magnetic>
-                  <button
-                    type="submit"
-                    className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-fg px-7 py-4 text-sm font-semibold text-ink sm:w-auto"
-                  >
-                    <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-accent to-accent-2 transition-transform duration-500 ease-out group-hover:translate-x-0" />
-                    <span className="relative">Send message</span>
-                    <Send className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </Magnetic>
-              </div>
-            </form>
-          </Reveal>
-        </div>
-
-        <div className="mx-auto mt-6 max-w-7xl px-5 sm:px-8">
-          <a
-            href={profile.resumeUrl}
-            download
-            className="group inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-fg"
-          >
-            Prefer a document? Download my résumé
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
+          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <button type="submit" className="btn btn-solid">
+              Compose email
+            </button>
+            <p role="status" className="text-[0.9375rem] font-[650]">
+              {status}
+            </p>
+          </div>
+        </form>
       </div>
     </section>
   );

@@ -15,7 +15,11 @@ export default defineConfig([
     ],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        // Build month and year, injected by vite.config.js (`define`).
+        __REVISION__: 'readonly',
+      },
       parserOptions: {
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
@@ -23,8 +27,8 @@ export default defineConfig([
       },
     },
     rules: {
-      // Core no-unused-vars cannot see JSX usage: ignore component-style names and `motion` (used as <motion.div>).
-      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)', argsIgnorePattern: '^[A-Z_]' }],
+      // Core no-unused-vars cannot see JSX usage: ignore component-style names.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
   },
 ])
