@@ -1,45 +1,50 @@
-import { MotionConfig } from 'motion/react';
+import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import Navbar from '@/components/layout/Navbar';
+import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import ScrollProgress from '@/components/motion/ScrollProgress';
-import CursorGlow from '@/components/motion/CursorGlow';
-import Hero from '@/sections/hero/Hero';
-import Marquee from '@/sections/marquee/Marquee';
-import About from '@/sections/about/About';
+import FrontPage from '@/sections/front/FrontPage';
+import Experience from '@/sections/experience/Experience';
 import Projects from '@/sections/projects/Projects';
-import Achievements from '@/sections/achievements/Achievements';
+import Skills from '@/sections/skills/Skills';
+import Education from '@/sections/education/Education';
+import Recognition from '@/sections/recognition/Recognition';
 import Contact from '@/sections/contact/Contact';
-import useLenis from '@/hooks/useLenis';
 
 function App() {
-  useLenis();
+  // A link that arrives with a fragment (…/#projects, …/#P2) is resolved by the browser before the
+  // page has rendered. Run the fragment navigation again once the target exists and the web font
+  // has settled the layout, so the scroll lands on the right row.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (hash.length <= 1) return;
+    const go = () => window.location.replace(hash);
+    if (document.fonts?.ready) document.fonts.ready.then(go);
+    else go();
+  }, []);
 
   return (
-    // reducedMotion="user": Motion drops transform animations when the OS asks for reduced motion.
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-paper"
       >
         Skip to content
       </a>
-      <ScrollProgress />
-      <CursorGlow />
-      <Navbar />
+      <Header />
 
       <main id="main">
-        <Hero />
-        <Marquee />
-        <About />
+        <FrontPage />
+        <Experience />
         <Projects />
-        <Achievements />
+        <Skills />
+        <Education />
+        <Recognition />
         <Contact />
       </main>
 
       <Footer />
       <Analytics />
-    </MotionConfig>
+    </>
   );
 }
 

@@ -1,34 +1,36 @@
-// src/data/achievements.js
+// Hackathon results and certifications, shown in the Recognition tables.
 
-export const achievementsData = [
+export const achievements = [
     {
-        icon: 'Trophy',
-        title: "RWEsearch & Health AI Innovation Hackathon",
-        description: "Secured 3rd place by building a data-driven healthcare solution.",
-        year: 2025
+        code: 'R1',
+        year: 2025,
+        event: 'RWEsearch & Health AI Innovation Hackathon',
+        result: '3rd place',
+        note: 'Built a data-driven healthcare solution.',
     },
     {
-        icon: 'Award', 
-        title: "Hack-a-Throne Top 10 Finalist",
-        description: "Reached Top 10 finalists with UniNest, a campus recruitment system connecting companies, colleges, and students.",
-        year: 2025
+        code: 'R2',
+        year: 2025,
+        event: 'Hack-a-Throne',
+        result: 'Top 10 finalist',
+        note: 'UniNest, a campus recruitment system connecting companies, colleges and students.',
     },
 ];
 
-export const certificationsData = [
+export const certifications = [
     {
-        icon: 'Code',
-        title: "SAP Code Unnati",
-        details: "Machine Learning, IoT, Deep Learning, Computer Vision, SAP ABAP."
+        code: 'R3',
+        title: 'SAP Code Unnati',
+        details: 'Machine learning, IoT, deep learning, computer vision and SAP ABAP.',
     },
     {
-        icon: 'GraduationCap',
-        title: "Artificial Intelligence Fundamentals",
-        details: "IBM Skills Build."
+        code: 'R4',
+        title: 'Artificial Intelligence Fundamentals',
+        details: 'IBM SkillsBuild.',
     },
     {
-        icon: 'Sparkles',
-        title: "Generative AI in Action",
-        details: "IBM Skills Build."
+        code: 'R5',
+        title: 'Generative AI in Action',
+        details: 'IBM SkillsBuild.',
     },
 ];
